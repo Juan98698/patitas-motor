@@ -21,4 +21,15 @@ flowchart TD
 | Toby | 3 | $265.000 | 05/04 |
 | Mía | 2 | $280.000 | Sin registro |
 
-Un arreglo sirve para ir directo a una posición. En este historial es común recorrer las atenciones en orden y añadirlas al final, así que una lista enlazada encaja con esa forma de trabajar.
+## Lista enlazada vs. arreglo
+
+| Operación | Lista enlazada de Patitas | Arreglo de JavaScript |
+|---|---|---|
+| Agregar al inicio | O(1), se cambia la cabeza. | O(n) con `unshift()`, se desplazan los elementos. |
+| Agregar al final | O(1), se usa la referencia a la cola. | O(1) amortizado con `push()` en un arreglo denso. |
+| Acceder por posición | O(n), se avanza desde la cabeza. | O(1) mediante el índice. |
+| Buscar por valor | O(n) en el peor caso. | O(n) en el peor caso. |
+| Insertar o eliminar en medio | O(n) si toca localizar el nodo anterior. Cambiar los enlaces cuesta O(1). | O(n) con `splice()` por el desplazamiento de elementos. |
+| Recorrer el historial | O(n), se sigue cada enlace. | O(n), se visitan los elementos en orden. |
+
+En ambos casos, `n` es la cantidad de atenciones. Para el historial de Patitas casi siempre se agrega al final y se recorre en orden. La lista sirve para ese flujo y cada nodo necesita guardar una referencia a la atención siguiente.
