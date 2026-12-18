@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const ListaEnlazada = require('../src/ListaEnlazada.js');
+const { crearRegistroDeEjemplo, resumirHistorial } = require('../src/reporte.js');
 
 const historial = new ListaEnlazada();
 assert.equal(historial.estaVacia(), true);
@@ -27,4 +28,9 @@ assert.equal(historial.cabeza, null);
 assert.equal(historial.cola, null);
 assert.equal(historial.obtenerTamanio(), 0);
 
-console.log('OK · Casos borde de la lista');
+const ejemplo = crearRegistroDeEjemplo();
+assert.equal(resumirHistorial(ejemplo.obtenerHistorial('Lola')).costoTotal, 275000);
+assert.equal(resumirHistorial(ejemplo.obtenerHistorial('Toby')).ultimaVacunacion.fecha, '05/04');
+assert.equal(resumirHistorial(ejemplo.obtenerHistorial('Mía')).cantidad, 2);
+assert.equal(ejemplo.obtenerHistorial('Ausente'), null);
+console.log('OK · Lista e historiales');
