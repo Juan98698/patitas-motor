@@ -100,6 +100,39 @@ class ListaEnlazada {
         this.tamanio--;
         return actual;
     }
+    costoTotal() {
+        let total = 0;
+        this.recorrer((dato) => {
+            if (Number.isFinite(dato?.costo)) total += dato.costo;
+        });
+        return total;
+    }
+
+    tamanioRecursivo(nodo = this.cabeza) {
+        return nodo === null ? 0 : 1 + this.tamanioRecursivo(nodo.siguiente);
+    }
+
+    costoTotalRecursivo(nodo = this.cabeza) {
+        if (nodo === null) return 0;
+        const costo = nodo.dato?.costo;
+        return (Number.isFinite(costo) ? costo : 0) + this.costoTotalRecursivo(nodo.siguiente);
+    }
+
+    buscarRecursivo(criterio) {
+        const coincide = coincideCon(criterio);
+        function buscarDesde(nodo) {
+            if (nodo === null || coincide(nodo)) return nodo;
+            return buscarDesde(nodo.siguiente);
+        }
+        return buscarDesde(this.cabeza);
+    }
+
+    imprimirAlReves(imprimir = console.log, nodo = this.cabeza) {
+        if (nodo === null) return;
+        this.imprimirAlReves(imprimir, nodo.siguiente);
+        imprimir(nodo.dato);
+    }
+
 }
 
 module.exports = ListaEnlazada;
