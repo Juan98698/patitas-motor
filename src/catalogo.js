@@ -50,4 +50,68 @@ function profundidad(rama) {
     return mayor + 1;
 }
 
-module.exports = { catalogo, contarServicios, listarCatalogo, profundidad };
+function buscarServicio(rama, nombre) {
+    const directo = rama.servicios.find((item) => item.nombre === nombre);
+    if (directo) return directo;
+
+    for (const hija of rama.subcategorias) {
+        const encontrado = buscarServicio(hija, nombre);
+        if (encontrado) return encontrado;
+    }
+    return null;
+}
+
+function rutaDeServicio(rama, nombre) {
+    const camino = [];
+
+    function hallar(actual) {
+        camino.push(actual.nombre);
+        if (actual.servicios.some((item) => item.nombre === nombre)) {
+            camino.push(nombre);
+            return true;
+        }
+        for (const hija of actual.subcategorias) {
+            if (hallar(hija)) return true;
+        }
+        camino.pop();
+        return false;
+    }
+
+    return hallar(rama) ? camino : null;
+}
+
+function serviciosEnRango(rama, minimo, maximo) {
+    const resultado = [];
+
+    function agregarCoincidencias(actual) {
+        for (const item of actual.servicios) {
+            if (item.precio >= minimo && item.precio <= maximo) resultado.push(item);
+        }
+        for (const hija of actual.subcategorias) {
+            agregarCoincidencias(hija);
+        }
+    }
+
+    agregarCoincidencias(rama);
+    return resultado;
+}
+
+function sumarPrecios(rama) {
+    let suma = rama.servicios.reduce((total, item) => total + item.precio, 0);
+    for (const hija of rama.subcategorias) {
+        suma += sumarPrecios(hija);
+    }
+    return suma;
+}
+
+function precioPaquete(rama, descuento = 10) {
+    if (!Number.isFinite(descuento) || descuento < 0 || descuento > 100) {
+        throw new RangeError('El descuento debe estar entre 0 y 100.');
+    }
+    return Math.round(sumarPrecios(rama) * (1 - descuento / 100));
+}
+
+module.exports = {
+    catalogo, contarServicios, listarCatalogo, profundidad,
+    buscarServicio, rutaDeServicio, serviciosEnRango, sumarPrecios, precioPaquete,
+};
