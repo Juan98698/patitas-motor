@@ -1,9 +1,11 @@
- (actual) Se mueve en cada nodo
-||cabeza||atencion1||atencion1.siguiente(atencion2)|| --> ||actual.siguiente|atencion2||atencion2.siguiente(atencion3)||-->
-||actual.siguiente|atencion3|NULL||
+# Bitácora de Patitas Motor
 
-----------------------Después “pierde” un enlace a propósito (por ejemplo, asigna null al siguiente del primer nodo) y explica qué ocurre con el recorrido y por qué.-------------------------------------------------
+El punto de partida fue una cadena sencilla con tres atenciones de Lola. Desde ahí, el motor pasó a llevar un historial por mascota, gestionar la sala de espera y consultar un catálogo.
 
-Al asignar siguiente como null a atencion1 se pierden los demas nodos, es decir solo se puede acceder al primer nodo asi como solo se puede acceder al valor de la propiedad 'costo' del primer nodo, de forma que los otros dos siguientes se pierden, esto se debe a que rompemos el enlace al apuntar a null y no atencion2(siguiente nodo).
+| Etapa | Bitácora |
+|---|---|
+| v0.1 | [Historiales y listas enlazadas](bitacoras/historiales.md) |
+| v0.2 | [Recepción y corrección de registros](bitacoras/recepcion.md) |
+| v1.0 | [Catálogo, recursión y cierre](bitacoras/catalogo.md) |
 
-Los nodos atencion2 y atencion3 siguen existiendo en la memoria de la computadora (porque están en sus variables), pero para la lista enlazada y el recorrido a partir de cabeza, quedan completamente inaccesibles / huérfanos, ya que la única vía de navegación era la referencia siguiente.
+La demo reúne las tres etapas. Los datos de mascotas, horarios y precios se usan como ejemplos del ejercicio.
