@@ -1,4 +1,3 @@
-
 const Nodo = require('./Nodo.js');
 
 class ListaEnlazada {
@@ -9,35 +8,37 @@ class ListaEnlazada {
     }
 
     estaVacia() {
-        return this.tamanio === 0;
+        return this.cabeza === null;
+    }
 
+    obtenerTamanio() {
+        return this.tamanio;
     }
 
     agregarAlFinal(dato) {
-        const nuevoNodo = new Nodo(dato);
-        if (this.estaVacia()) {
-            this.cabeza = nuevoNodo;
-            this.cola = nuevoNodo;
-        } else {
-            this.cola.siguiente = nuevoNodo;
-            this.cola = nuevoNodo;
-
-        }
-        this.tamanio++;
+        return this.#insertarDespues(this.cola, dato);
     }
 
     agregarAlInicio(dato) {
-        const nuevoNodo = new Nodo(dato);
-        if (this.estaVacia()) {
-            this.cabeza = nuevoNodo;
-            this.cola = nuevoNodo;
-        } else {
-            nuevoNodo.siguiente = this.cabeza;
-            this.cabeza = nuevoNodo;
+        return this.#insertarDespues(null, dato);
+    }
 
+    #insertarDespues(anterior, dato) {
+        const nuevo = new Nodo(dato);
+        if (anterior === null) {
+            nuevo.siguiente = this.cabeza;
+            this.cabeza = nuevo;
+        } else {
+            nuevo.siguiente = anterior.siguiente;
+            anterior.siguiente = nuevo;
+        }
+        if (nuevo.siguiente === null) {
+            this.cola = nuevo;
         }
         this.tamanio++;
+        return nuevo;
     }
+
     recorrer(callback) {
         let actual = this.cabeza;
         while (actual !== null) {
@@ -46,18 +47,12 @@ class ListaEnlazada {
         }
     }
 
-aArreglo(){
-    const elementos = [];
-    this.recorrer((dato)=>{elementos.push(dato)});
-    return elementos;
-}
-
-
+    aArreglo() {
+        const elementos = [];
+        this.recorrer((dato) => elementos.push(dato));
+        return elementos;
+    }
 
 }
-
 
 module.exports = ListaEnlazada;
-
-
-
