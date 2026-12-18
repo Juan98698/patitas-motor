@@ -1,5 +1,6 @@
 const Recepcion = require('./Recepcion.js');
 const RegistroClinico = require('./RegistroClinico.js');
+const Editor = require('./Editor.js');
 
 const agendaEjemplo = [
     { mascota: 'Toby', tipo: 'general', llegada: '08:00', motivo: 'Consulta' },
@@ -66,8 +67,14 @@ function simularRecepcion(agenda, duracion = 20) {
 
 function ejecutarJornadaDeEjemplo(registro = new RegistroClinico()) {
     const resultado = simularRecepcion(agendaEjemplo);
+    const editor = new Editor(registro);
+
     for (const atencion of resultado.atenciones) {
-        registro.registrarAtencion(atencion.mascota, atencion);
+        if (atencion.mascota === 'Kira') {
+            editor.agregar('Luna', atencion);
+            editor.deshacer();
+        }
+        editor.agregar(atencion.mascota, atencion);
     }
     return { ...resultado, registro };
 }
