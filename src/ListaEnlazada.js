@@ -1,5 +1,15 @@
 const Nodo = require('./Nodo.js');
 
+function coincideCon(criterio) {
+    if (criterio instanceof Nodo) {
+        return (nodo) => nodo === criterio;
+    }
+    if (typeof criterio === 'function') {
+        return (nodo) => criterio(nodo.dato);
+    }
+    return (nodo) => nodo.dato === criterio;
+}
+
 class ListaEnlazada {
     constructor() {
         this.cabeza = null;
@@ -53,6 +63,43 @@ class ListaEnlazada {
         return elementos;
     }
 
+    buscar(criterio) {
+        const coincide = coincideCon(criterio);
+        let actual = this.cabeza;
+        while (actual !== null && !coincide(actual)) {
+            actual = actual.siguiente;
+        }
+        return actual;
+    }
+
+    insertarDespuesDe(criterio, dato) {
+        const anterior = this.buscar(criterio);
+        return anterior === null ? null : this.#insertarDespues(anterior, dato);
+    }
+
+    eliminar(criterio) {
+        const coincide = coincideCon(criterio);
+        let anterior = null;
+        let actual = this.cabeza;
+        while (actual !== null && !coincide(actual)) {
+            anterior = actual;
+            actual = actual.siguiente;
+        }
+        if (actual === null) {
+            return null;
+        }
+        if (anterior === null) {
+            this.cabeza = actual.siguiente;
+        } else {
+            anterior.siguiente = actual.siguiente;
+        }
+        if (actual === this.cola) {
+            this.cola = anterior;
+        }
+        actual.siguiente = null;
+        this.tamanio--;
+        return actual;
+    }
 }
 
 module.exports = ListaEnlazada;

@@ -1,14 +1,30 @@
 const assert = require('node:assert/strict');
 const ListaEnlazada = require('../src/ListaEnlazada.js');
-for (const lado of ['agregarAlInicio', 'agregarAlFinal']) {
-    const historial = new ListaEnlazada();
-    assert.equal(historial.estaVacia(), true);
-    historial[lado]('primera');
-    assert.equal(historial.cabeza, historial.cola);
-    assert.equal(historial.obtenerTamanio(), 1);
-    historial.agregarAlInicio('antes');
-    historial.agregarAlFinal('después');
-    assert.deepEqual(historial.aArreglo(), ['antes', 'primera', 'después']);
-    assert.equal(historial.cola.siguiente, null);
-}
-console.log('OK · Inserciones en la lista');
+
+const historial = new ListaEnlazada();
+assert.equal(historial.estaVacia(), true);
+assert.equal(historial.eliminar('A'), null);
+assert.equal(historial.insertarDespuesDe('A', 'X'), null);
+
+historial.agregarAlInicio('B');
+assert.equal(historial.cabeza, historial.cola);
+assert.equal(historial.obtenerTamanio(), 1);
+historial.agregarAlInicio('A');
+const ultimo = historial.agregarAlFinal('C');
+assert.deepEqual(historial.aArreglo(), ['A', 'B', 'C']);
+assert.equal(historial.buscar((dato) => dato === 'B').dato, 'B');
+assert.equal(historial.buscar('inexistente'), null);
+
+historial.insertarDespuesDe(ultimo, 'D');
+assert.equal(historial.cola.dato, 'D');
+assert.equal(historial.cola.siguiente, null);
+assert.equal(historial.eliminar('A').siguiente, null);
+historial.eliminar('C');
+historial.eliminar('D');
+assert.equal(historial.cola.dato, 'B');
+historial.eliminar('B');
+assert.equal(historial.cabeza, null);
+assert.equal(historial.cola, null);
+assert.equal(historial.obtenerTamanio(), 0);
+
+console.log('OK · Casos borde de la lista');
